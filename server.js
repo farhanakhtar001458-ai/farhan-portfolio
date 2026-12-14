@@ -183,18 +183,9 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
 });
 
 // ========== API: GET MESSAGES (admin) ==========
-app.get('/api/messages', (req, res) => {
-  // Read atomically
-  const fp = path.join(DATA_DIR, 'messages.json');
-  let messages = [];
-  try {
-    const data = fs.readFileSync(fp, 'utf8');
-    messages = JSON.parse(data);
-    if (!Array.isArray(messages)) messages = [];
-  } catch {
-    // File doesn't exist or invalid JSON
-  }
-  res.json({ total: messages.length, messages: messages.reverse() });
+app.get('/api/messages', (_req, res) => {
+  // Contact messages are private and are not exposed through a public endpoint.
+  res.status(404).json({ error: 'Not found' });
 });
 
 // ========== API: PORTFOLIO DATA ==========
