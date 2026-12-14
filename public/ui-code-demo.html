@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Animation Code Demo</title></head>
+<body>
+<h2>Particle System Animation</h2>
+<p>HTML Canvas with JavaScript particles, gravity, mouse interaction</p>
+<pre><code>// Particle class
+class Particle {
+  constructor(x, y) { this.reset(x, y); }
+  reset(x, y) {
+    this.x = x || mouseX;
+    this.y = y || mouseY;
+    this.size = Math.random() * 4 + 2;
+    this.speedX = (Math.random() - 0.5) * 4;
+    this.speedY = (Math.random() - 0.5) * 4;
+    this.opacity = 1;
+    this.decay = Math.random() * 0.01 + 0.005;
+    this.color = `hsl(${Math.random() * 360}, 80%, 55%)`;
+  }
+  update() {
+    if (gravity) this.speedY += 0.1;
+    this.x += this.speedX; this.y += this.speedY;
+    this.opacity -= this.decay;
+  }
+  draw() {
+    ctx.fillStyle = this.color;
+    ctx.globalAlpha = Math.max(0, this.opacity);
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+// Animation loop
+function animate() {
+  ctx.clearRect(0, 0, w, h);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animate);
+}
+initParticles(80);
+animate();
+</code></pre>
+<hr>
+<h2>Key CSS Animations</h2>
+<pre><code>.reveal {
+  opacity: 0; transform: translateY(60px);
+  transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bg-accent {
+  position: absolute; border-radius: 50%; filter: blur(80px);
+  animation: pulse 4s ease-in-out infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); } }
+
+.scroll-indicator .scroll-line {
+  animation: scrollPulse 3s infinite;
+}
+@keyframes scrollPulse { 0%, 100% { opacity: 0.3; height: 50px; }
+  50% { opacity: 1; height: 80px; } }
+</code></pre>
+<hr>
+<h2>Interactive Controls</h2>
+<ul>
+<li><b>Reset</b> - Restarts particle system</li>
+<li><b>Gravity</b> - Toggles gravity on/off</li>
+<li><b>Color Shift</b> - Cycles through color modes</li>
+<li><i>Mouse</i> - Particles follow mouse position</li>
+<li><i>Canvas click</i> - Creates particle explosions</li>
+</ul>
+</body>
+</html>
