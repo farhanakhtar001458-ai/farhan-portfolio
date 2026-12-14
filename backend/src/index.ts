@@ -6,12 +6,20 @@ import cors from "cors";
 import routes from "./routes.js";
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = parseInt(process.env.PORT || "3001", 10);
 const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || "http://localhost:5173";
 
 // Middleware
 app.use(cors({ origin: FRONTEND_ORIGIN, credentials: true }));
-app.use(express.json());
+app.use(express.json({ limit: "1mb" }));
+
+// Request logging in development
+if (process.env.NODE_ENV !== "production") {
+  app.use((req, _res, next) => {
+    console.log(`${req.method} ${req.path}`);
+    next();
+  });
+}
 
 // API Routes
 app.use("/api", routes);
@@ -29,7 +37,7 @@ app.use((_req, res) => {
 // Error handler
 app.use((err: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
   console.error("Server error:", err);
-  res.status(500).json({ error: { code: "INTERNAL_ERROR" } });
+  res.status(500).json({ error: { code: "INTERNAL_ERROR", message: "Internal server error" } });
 });
 
 app.listen(PORT, () => {

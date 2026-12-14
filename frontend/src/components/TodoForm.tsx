@@ -4,7 +4,11 @@
 import { useState, FormEvent } from "react";
 import { useTodos } from "../hooks";
 
-export default function TodoForm() {
+interface TodoFormProps {
+  onError?: (err: Error) => void;
+}
+
+export default function TodoForm({ onError }: TodoFormProps) {
   const [title, setTitle] = useState("");
   const { createTodo, loading } = useTodos();
 
@@ -16,7 +20,9 @@ export default function TodoForm() {
       await createTodo(title.trim());
       setTitle("");
     } catch (err: unknown) {
-      // Error handled by parent toast
+      if (onError && err instanceof Error) {
+        onError(err);
+      }
       throw err;
     }
   };

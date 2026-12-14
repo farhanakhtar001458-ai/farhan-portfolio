@@ -45,31 +45,37 @@ export function useTodos() {
   }, []);
 
   const updateTodo = useCallback(async (id: string, updates: Partial<Todo>) => {
-    const previousTodos = todos;
-    // Optimistic update
-    setTodos((prev) => applyOptimisticUpdate(prev, id, updates));
+    // Use functional update to avoid stale closure on `todos`
+    let previousTodos: Todo[] = [];
+    setTodos((prev) => {
+      previousTodos = prev;
+      return applyOptimisticUpdate(prev, id, updates);
+    });
 
     const result = await api.updateTodo(id, updates);
     if (result.error) {
-      // Rollback
+      // Rollback using captured previous state
       setTodos(previousTodos);
       throw result.error;
     }
     return result.data;
-  }, [todos]);
+  }, []);
 
   const deleteTodo = useCallback(async (id: string) => {
-    const previousTodos = todos;
-    // Optimistic update
-    setTodos((prev) => applyOptimisticDelete(prev, id));
+    // Use functional update to avoid stale closure on `todos`
+    let previousTodos: Todo[] = [];
+    setTodos((prev) => {
+      previousTodos = prev;
+      return applyOptimisticDelete(prev, id);
+    });
 
     const result = await api.deleteTodo(id);
     if (result.error) {
-      // Rollback
+      // Rollback using captured previous state
       setTodos(previousTodos);
       throw result.error;
     }
-  }, [todos]);
+  }, []);
 
   return {
     todos,

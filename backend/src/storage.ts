@@ -14,6 +14,10 @@ function validateTitle(title: unknown): title is string {
   return typeof title === "string" && title.trim().length > 0 && title.trim().length <= 200;
 }
 
+function sanitizeTitle(title: string): string {
+  return title.trim().slice(0, 200);
+}
+
 export const storage = {
   // GET /api/todos
   getAll(): Todo[] {
@@ -30,7 +34,7 @@ export const storage = {
     const now = nowISO();
     const todo: Todo = {
       id: uuidv4(),
-      title: input.title.trim(),
+      title: sanitizeTitle(input.title),
       completed: false,
       createdAt: now,
       updatedAt: now,
@@ -53,7 +57,7 @@ export const storage = {
     const updated: Todo = {
       ...todo,
       ...updates,
-      title: updates.title?.trim() ?? todo.title,
+      title: updates.title !== undefined ? sanitizeTitle(updates.title) : todo.title,
       updatedAt: nowISO(),
     };
     todos.set(id, updated);

@@ -1,7 +1,7 @@
 // API Client for Todo App
 // Surgical: Only handles HTTP communication
 
-import { Todo, TodoInput, TodoUpdate, ApiResponse, ApiError } from "@todo/shared";
+import { Todo, TodoInput, TodoUpdate, ApiResponse } from "@todo/shared";
 
 const API_BASE = "/api";
 
