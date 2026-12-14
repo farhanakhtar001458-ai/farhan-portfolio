@@ -18,11 +18,11 @@
             --red: #ff2d2d;
             --red-glow: rgba(255, 45, 45, 0.3);
             --dark-red: #cc0000;
-            --glass-bg: rgba(10, 10, 10, 0.7);
-            --glass-bg2: rgba(17, 17, 17, 0.8);
-            --glass-border: rgba(255, 255, 255, 0.1);
-            --glass-blur: 20px;
-            --liquid-gradient: conic-gradient(from 0deg, #ff2d2d, #ff6b6b, #ff4444, #ff2d2d);
+            --clay-base: #1a1a1a;
+            --clay-mid: #252525;
+            --clay-high: #333333;
+            --clay-shadow: rgba(0, 0, 0, 0.4);
+            --clay-color: #ff2d2d;
         }
 
         html {
@@ -39,56 +39,135 @@
             cursor: default;
         }
 
-        /* ========== GLASS MORPHISM ========== */
-        .glass {
-            background: var(--glass-bg);
-            backdrop-filter: var(--glass-blur) blur( var(--glass-blur) );
-            -webkit-backdrop-filter: blur(var(--glass-blur));
-            border: 1px solid var(--glass-border);
+        /* ========== CLAY MORPHISM ========== */
+        .clay {
+            background: var(--clay-base);
+            border-radius: 20px;
+            box-shadow:
+              inset 0 2px 0 var(--clay-mid),
+              inset 0 -2px 0 var(--clay-high),
+              0 10px 30px var(--clay-shadow),
+              0 1px 1px rgba(255, 255, 255, 0.1);
         }
 
-        .glass-dark {
-            background: var(--glass-bg2);
-            backdrop-filter: var(--glass-blur) blur( var(--glass-blur) );
-            -webkit-backdrop-filter: blur(var(--glass-blur));
-            border: 1px solid var(--glass-border);
+        .clay-dark {
+            background: var(--clay-mid);
+            box-shadow:
+              inset 0 2px 0 #1a1a1a,
+              inset 0 -2px 0 #0d0d0d,
+              0 10px 30px rgba(0, 0, 0, 0.5),
+              0 1px 1px rgba(255, 255, 255, 0.05);
         }
 
-        /* ========== LIQUID GLASS ACCENTS ========== */
-        .liquid-accent {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            pointer-events: none;
-            animation: liquidPulse 4s ease-in-out infinite;
-        }
-        @keyframes liquidPulse {
-            0%, 100% { opacity: 0.3; transform: scale(1); }
-            50% { opacity: 0.6; transform: scale(1.1); }
+        .clay-accent {
+            position: relative;
+            padding: 20px;
+            border-radius: 12px;
+            background: var(--clay-high);
+            box-shadow:
+              inset 0 2px 0 var(--clay-mid),
+              inset 0 -2px 0 var(--clay-high),
+              0 5px 15px var(--clay-shadow);
         }
 
-        /* ========== GLASS NAVBAR ========== */
+        .clay-btn {
+            padding: 12px 28px;
+            border-radius: 50px;
+            background: var(--clay-base);
+            border: none;
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            box-shadow:
+              inset 0 2px 0 var(--clay-mid),
+              inset 0 -2px 0 var(--clay-high),
+              0 8px 20px var(--clay-shadow);
+            margin: 8px 0;
+        }
+        .clay-btn:hover {
+            transform: translateY(-2px);
+            box-shadow:
+              inset 0 2px 0 var(--clay-mid),
+              inset 0 -2px 0 var(--clay-high),
+              0 12px 30px var(--clay-shadow);
+        }
+        .clay-btn:active {
+            transform: translateY(1px);
+            box-shadow:
+              inset 0 2px 0 var(--clay-mid),
+              inset 0 -2px 0 var(--clay-high),
+              0 4px 10px var(--clay-shadow);
+        }
+
+        /* ========== CLAY NAVBAR ========== */
         nav {
             position: fixed; top: 0; left: 0; right: 0;
-            padding: 20px 50px;
+            padding: 25px 50px;
             display: flex; justify-content: space-between; align-items: center;
             z-index: 1000;
-            background: var(--glass-bg);
-            backdrop-filter: 20px blur;
-            border-bottom: 1px solid var(--glass-border);
+            background: var(--clay-base);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             transform: translateY(-100%);
             animation: slideDown 0.8s ease 1.8s forwards;
         }
         @keyframes slideDown {
             to { transform: translateY(0); }
         }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+        .logo span { color: var(--red); }
+        .nav-links {
+            display: flex; gap: 30px; list-style: none;
+        }
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: var(--red);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--white); }
+        .nav-links a:hover::after { width: 100%; }
 
-        /* ========== GLASS HERO ========== */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        .menu-toggle span {
+            width: 25px; height: 2px;
+            background: var(--white);
+            transition: 0.3s;
+        }
+
+        /* ========== CLAY HERO ========== */
         .hero {
             min-height: 100vh;
             display: flex; align-items: center; justify-content: center;
             position: relative;
             overflow: hidden;
+            padding: 20px;
         }
         .hero-bg-grid {
             position: absolute; inset: 0;
@@ -104,8 +183,8 @@
         }
         .hero-glow {
             position: absolute;
-            width: 600px; height: 600px;
-            background: var(--liquid-gradient);
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, var(--red-glow) 0%, transparent 70%);
             border-radius: 50%;
             top: 50%; left: 50%;
             transform: translate(-50%, -50%);
@@ -117,27 +196,199 @@
             50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.1); }
         }
 
-        /* ========== GLASS STAT CARDS ========== */
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            padding: 0 20px;
+        }
+        .hero-tag {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 20px;
+            border: 1px solid rgba(255, 45, 45, 0.3);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--red);
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 2s forwards;
+        }
+        .hero-tag .dot {
+            width: 6px; height: 6px;
+            background: var(--red);
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+        .hero-name {
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -3px;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 2.2s forwards;
+        }
+        .hero-name .highlight {
+            background: linear-gradient(135deg, var(--red), #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            color: var(--gray);
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 2.4s forwards;
+        }
+        .hero-cta {
+            display: flex; gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 2.6s forwards;
+        }
+
+        /* ========== CLAY SECTIONS ========== */
+        section {
+            padding: 100px 50px;
+            position: relative;
+        }
+        .section-header {
+            margin-bottom: 40px;
+        }
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--red);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+        .section-line {
+            width: 40px; height: 2px;
+            background: var(--red);
+            margin-top: 12px;
+            border-radius: 1px;
+        }
+
+        /* ========== CLAY ABOUT ========== */
+        #about { background: var(--bg2); }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .about-image {
+            position: relative;
+        }
+        .about-image-box {
+            width: 100%;
+            aspect-ratio: 1;
+            background: var(--clay-base);
+            border-radius: 20px;
+            padding: 40px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .about-image-box::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            background: linear-gradient(135deg, var(--red), transparent, var(--red));
+            border-radius: 24px;
+            z-index: -1;
+            opacity: 0.4;
+        }
+        .avatar-initials {
+            font-weight: 900;
+            font-size: 5rem;
+            background: linear-gradient(135deg, var(--white), var(--gray));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .floating-badge {
+            position: absolute;
+            padding: 8px 14px;
+            background: rgba(255, 45, 45, 0.1);
+            border: 1px solid rgba(255, 45, 45, 0.3);
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--red);
+            backdrop-filter: blur(5px);
+        }
+        .badge-1 { top: -8px; right: -8px; animation: float 3s ease-in-out infinite; }
+        .badge-2 { bottom: 16px; left: -16px; animation: float 3s ease-in-out 1s infinite; }
+        .badge-3 { bottom: -4px; right: 24px; animation: float 3s ease-in-out 2s infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .about-text p {
+            color: var(--light-gray);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+        .about-text p strong { color: var(--white); }
+        .about-text p .red { color: var(--red); font-weight: 600; }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 24px;
+        }
         .stat-card {
             padding: 20px;
-            background: var(--glass-bg2);
-            border: 1px solid var(--glass-border);
+            background: var(--clay-dark);
             border-radius: 12px;
             text-align: center;
             transition: all 0.3s;
         }
         .stat-card:hover {
-            border-color: rgba(255, 45, 45, 0.3);
-            transform: translateY(-3px);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px var(--clay-shadow);
+        }
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--red);
+        }
+        .stat-label {
+            font-size: 0.65rem;
+            color: var(--gray);
+            margin-top: 3px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        /* ========== GLASS SKILL CARDS ========== */
+        /* ========== CLAY SKILLS ========== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
         .skill-card {
-            padding: 35px;
-            background: var(--glass-bg2);
-            border: 1px solid var(--glass-border);
+            padding: 30px;
+            background: var(--clay-dark);
             border-radius: 16px;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             position: relative;
             overflow: hidden;
         }
@@ -145,80 +396,362 @@
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0;
-            height: 2px;
+            height: 1px;
             background: linear-gradient(90deg, transparent, var(--red), transparent);
             opacity: 0;
             transition: opacity 0.3s;
         }
         .skill-card:hover::before { opacity: 1; }
         .skill-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(255, 45, 45, 0.2);
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 35px var(--clay-shadow);
+        }
+        .skill-icon {
+            width: 44px; height: 44px;
+            background: rgba(255, 45, 45, 0.1);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+        }
+        .skill-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .skill-card p {
+            color: var(--gray);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        .skill-tags {
+            display: flex; flex-wrap: wrap; gap: 6px;
+            margin-top: 12px;
+        }
+        .skill-tag {
+            padding: 3px 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            font-size: 0.65rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--light-gray);
         }
 
-        /* ========== GLASS PROJECT CARDS ========== */
+        /* ========== CLAY PROJECTS ========== */
+        #projects { background: var(--bg2); }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
         .project-card {
-            background: var(--glass-bg2);
-            border: 1px solid var(--glass-border);
+            background: var(--clay-dark);
             border-radius: 16px;
             overflow: hidden;
-            transition: all 0.4s;
+            transition: all 0.3s;
         }
         .project-card:hover {
             transform: translateY(-5px);
-            border-color: rgba(255, 45, 45, 0.3);
+            box-shadow: 0 12px 35px var(--clay-shadow);
         }
-
-        /* ========== GLASS ABOUT IMAGE ========== */
-        .about-image-box {
-            width: 100%;
-            aspect-ratio: 1;
-            background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
-            border-radius: 20px;
-            border: 1px solid var(--glass-border);
+        .project-preview {
+            height: 180px;
+            background: var(--clay-base);
             display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem;
+            position: relative;
         }
-        .about-image-box::before {
+        .project-preview::after {
             content: '';
-            position: absolute;
-            inset: -2px;
-            background: linear-gradient(135deg, var(--red), transparent, var(--red));
-            border-radius: 22px;
-            z-index: -1;
-            opacity: 0.5;
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, transparent 60%, var(--bg));
+        }
+        .project-info {
+            padding: 20px;
+        }
+        .project-type {
+            font-size: 0.65rem;
+            color: var(--red);
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .project-info h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .project-info p {
+            color: var(--gray);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        .project-stack {
+            display: flex; flex-wrap: wrap; gap: 4px;
+        }
+        .project-stack span {
+            padding: 3px 8px;
+            background: rgba(255, 45, 45, 0.1);
+            border-radius: 5px;
+            font-size: 0.6rem;
+            color: var(--red);
+            font-family: 'JetBrains Mono', monospace;
         }
 
-        /* ========== GLASS CONTACT CARD ========== */
+        /* ========== CLAY EDUCATION ========== */
+        .education-card {
+            padding: 35px;
+            background: var(--clay-dark);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            max-width: 700px;
+            transition: all 0.3s;
+        }
+        .education-card:hover {
+            box-shadow: 0 12px 35px var(--clay-shadow);
+        }
+        .edu-icon {
+            width: 60px; height: 60px;
+            background: rgba(255, 45, 45, 0.1);
+            border: 1px solid rgba(255, 45, 45, 0.2);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+        .edu-info h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .edu-info .college {
+            color: var(--red);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .edu-info .year {
+            color: var(--gray);
+            font-size: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ========== CLAY CONTACT ========== */
+        #contact { background: var(--bg2); }
+        .contact-wrapper { max-width: 500px; }
+        .contact-text {
+            color: var(--light-gray);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+        .contact-links {
+            display: flex; flex-direction: column; gap: 12px;
+        }
         .contact-link {
-            display: flex; align-items: center; gap: 15px;
-            padding: 20px 25px;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
+            display: flex; align-items: center; gap: 12px;
+            padding: 16px 22px;
+            background: var(--clay-base);
             border-radius: 12px;
             text-decoration: none;
             color: var(--white);
             transition: all 0.3s;
+            box-shadow:
+              inset 0 2px 0 var(--clay-mid),
+              inset 0 -2px 0 var(--clay-high),
+              0 6px 15px var(--clay-shadow);
         }
         .contact-link:hover {
-            border-color: rgba(255, 45, 45, 0.3);
-            transform: translateX(8px);
-            background: var(--glass-bg2);
+            transform: translateX(6px) translateY(-2px);
+            box-shadow:
+              inset 0 2px 0 var(--clay-mid),
+              inset 0 -2px 0 var(--clay-high),
+              0 10px 25px var(--clay-shadow);
+        }
+        .contact-icon {
+            width: 32px; height: 32px;
+            background: rgba(255, 45, 45, 0.1);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem;
+        }
+        .contact-link-text {
+            font-weight: 500;
+        }
+        .contact-link-label {
+            font-size: 0.65rem;
+            color: var(--gray);
         }
 
-        /* ========== GLASS FOOTER ========== */
+        /* ========== CLAY CONTACT FORM ========== */
+        .contact-form {
+            margin-top: 24px;
+        }
+        .contact-form h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--clay-base);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--red);
+            box-shadow: 0 0 15px rgba(255, 45, 45, 0.1);
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder { color: #555; }
+        .form-group textarea { min-height: 100px; resize: vertical; }
+        .form-status {
+            margin-top: 8px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            display: none;
+        }
+        .form-status.success {
+            display: block;
+            background: rgba(0, 200, 83, 0.08);
+            border: 1px solid rgba(0, 200, 83, 0.2);
+            color: #00c853;
+        }
+        .form.status.error {
+            display: block;
+            background: rgba(255, 45, 45, 0.08);
+            border: 1px solid rgba(255, 45, 45, 0.2);
+            color: var(--red);
+        }
+
+        /* ========== CLAY VISITOR COUNTER ========== */
+        .visitor-badge {
+            display: inline-flex;
+            align-items: center; gap: 6px;
+            padding: 4px 12px;
+            background: rgba(255, 45, 45, 0.05);
+            border: 1px solid rgba(255, 45, 45, 0.1);
+            border-radius: 18px;
+            font-size: 0.65rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--red);
+            margin-top: 8px;
+        }
+        .visitor-badge .v-dot {
+            width: 4px; height: 4px;
+            background: #00c853;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        /* ========== CLAY API STATUS ========== */
+        .api-status-bar {
+            position: fixed;
+            bottom: 20px; right: 20px;
+            padding: 6px 12px;
+            background: var(--clay-base);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            font-size: 0.65rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--gray);
+            z-index: 999;
+            backdrop-filter: blur(5px);
+            display: flex; align-items: center; gap: 6px;
+        }
+        .api-status-bar .status-dot {
+            width: 4px; height: 4px;
+            border-radius: 50%;
+            background: #00c853;
+            animation: blink 2s infinite;
+        }
+        .api-status-bar.offline .status-dot { background: var(--red); }
+
+        /* ========== CLAY FOOTER ========== */
         footer {
-            padding: 30px 50px;
-            border-top: 1px solid var(--glass-border);
+            padding: 20px 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.8rem;
+            font-size: 0.7rem;
             color: var(--gray);
         }
         footer .heart { color: var(--red); }
 
-        /* ========== RESPONSIVE ========== */
+        /* ========== CLAY MARQUEE ========== */
+        .marquee-section {
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .marquee-track {
+            display: flex;
+            animation: marquee 18s linear infinite;
+            width: max-content;
+        }
+        .marquee-track span {
+            font-size: 1.2rem;
+            font-weight: 700;
+            white-space: nowrap;
+            padding: 0 20px;
+            color: rgba(255, 255, 255, 0.03);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        .marquee-track span.red-text { color: rgba(255, 45, 45, 0.1); }
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* ========== CLAY REVEAL ANIMATION ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== CLAY PARTICLES ========== */
+        .particles {
+            position: fixed; inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .particle {
+            position: absolute;
+            width: 1.5px; height: 1.5px;
+            background: var(--red);
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFloat 5s infinite;
+        }
+        @keyframes particleFloat {
+            0% { opacity: 0; transform: translateY(100vh) scale(0); }
+            20% { opacity: 0.5; }
+            100% { opacity: 0; transform: translateY(-100px) scale(1); }
+        }
+
+        /* ========== CLAY RESPONSIVE ========== */
         @media (max-width: 768px) {
             nav { padding: 15px 20px; }
             .nav-links { display: none; }
@@ -227,27 +760,214 @@
                 display: flex;
                 position: fixed;
                 top: 0; left: 0; right: 0; bottom: 0;
-                background: var(--glass-bg2);
+                background: var(--clay-base);
                 flex-direction: column;
                 align-items: center;
                 justify-content: center;
-                gap: 30px;
+                gap: 20px;
                 z-index: 999;
             }
-            .nav-links.active a { font-size: 1.2rem; }
-            section { padding: 80px 20px; }
-            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .nav-links.active a { font-size: 1rem; }
+            section { padding: 60px 20px; }
+            .about-grid { grid-template-columns: 1fr; gap: 30px; }
+            .about-image-box { padding: 30px; }
+            .avatar-initials { font-size: 3rem; }
             .about-stats { grid-template-columns: repeat(3, 1fr); }
             .skills-grid { grid-template-columns: 1fr; }
             .projects-grid { grid-template-columns: 1fr; }
-            .education-card { flex-direction: column; text-align: center; }
+            .education-card { flex-direction: column; text-align: center; gap: 15px; }
             footer {
-                flex-direction: column; gap: 10px;
+                flex-direction: column; gap: 8px;
                 text-align: center;
-                padding: 30px 20px;
+                padding: 20px 15px;
             }
             .cursor-dot, .cursor-ring { display: none; }
             .hero-name { letter-spacing: -1px; }
+            .hero-tag { font-size: 0.7rem; }
+            .hero-cta { justify-content: center; }
+            .contact-links { gap: 8px; }
+            .contact-link { padding: 12px 16px; }
+            .form-status { font-size: 0.7rem; }
+            .api-status-bar { bottom: 10px; right: 10px; padding: 4px 8px; font-size: 0.55rem; }
+        }
+
+        /* ========== CLAY SWARM REBUILD ENGINE ========== */
+        .swarm-cursor {
+            position: fixed;
+            top: 0; left: 0;
+            pointer-events: none;
+            z-index: 100000;
+            transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.25s ease;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6));
+            will-change: transform, opacity;
+        }
+        .swarm-cursor.active { opacity: 1; }
+        .swarm-cursor.clicking { transform: scale(0.92); }
+        .swarm-cursor svg { width: 20px; height: 20px; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5)); }
+        .swarm-cursor-tag {
+            margin-left: 12px;
+            margin-top: -4px;
+            padding: 1px 6px;
+            border-radius: 3px;
+            font-size: 0.55rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            letter-spacing: 0.2px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        /* Ghost / Dragging Bounding Box */
+        .swarm-ghost-box {
+            position: absolute;
+            pointer-events: none;
+            border: 1px dashed var(--cursor-color, #ff2d2d);
+            border-radius: 10px;
+            z-index: 9998;
+            background: rgba(255, 45, 45, 0.03);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+            box-shadow: 0 0 20px rgba(255, 45, 45, 0.1);
+        }
+        .swarm-ghost-badge {
+            position: absolute;
+            top: -20px;
+            left: 0;
+            background: var(--cursor-color, #ff2d2d);
+            color: #ffffff;
+            font-size: 0.55rem;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+            white-space: nowrap;
+        }
+        .swarm-ghost-handle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #ffffff;
+            border: 1px solid var(--cursor-color, #ff2d2d);
+            border-radius: 1px;
+        }
+        .swarm-ghost-handle.tl { top: -3px; left: -3px; }
+        .swarm-ghost-handle.tr { top: -3px; right: -3px; }
+        .swarm-ghost-handle.bl { bottom: -3px; left: -3px; }
+        .swarm-ghost-handle.br { bottom: -3px; right: -3px; }
+
+        /* Swarm Controls in Navbar */
+        .swarm-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 45, 45, 0.08);
+            border: 1px solid rgba(255, 45, 45, 0.25);
+            padding: 4px 10px;
+            border-radius: 40px;
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-family: 'JetBrains Mono', monospace;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow:
+              inset 0 1px 0 rgba(255, 255, 255, 0.1),
+              0 2px 4px rgba(0,0,0,0.2);
+        }
+        .swarm-nav-btn:hover {
+            background: rgba(255, 45, 45, 0.15);
+            border-color: #ff2d2d;
+            box-shadow: 0 0 12px rgba(255, 45, 45, 0.2);
+            transform: translateY(-1px);
+        }
+        .swarm-nav-btn .swarm-live-dot {
+            width: 5px;
+            height: 5px;
+            background: #00e676;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        /* Rebuild Mode Live Toast Banner */
+        .swarm-rebuild-toast {
+            position: fixed;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: var(--clay-base);
+            border: 1px solid rgba(255, 45, 45, 0.25);
+            border-radius: 24px;
+            padding: 6px 16px;
+            font-size: 0.7rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .swarm-rebuild-toast.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+        .swarm-toast-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #ccc;
+            font-size: 0.55rem;
+            padding: 2px 6px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .swarm-toast-btn:hover {
+            border-color: #ff2d2d;
+            color: #ff2d2d;
+        }
+
+        /* Sound toggle button */
+        .swarm-sound-btn {
+            background: none;
+            border: none;
+            color: #666;
+            font-size: 0.7rem;
+            cursor: pointer;
+            padding: 0 4px;
+            transition: color 0.2s;
+        }
+        .swarm-sound-btn:hover { color: #fff; }
+
+        /* Target Elements initial state during active Rebuilding */
+        .swarm-rebuilding .reveal:not(.swarm-built) {
+            opacity: 0.1 !important;
+            transform: scale(0.95) translateY(8px) !important;
+            transition: none !important;
+            filter: blur(1px);
+        }
+        .swarm-built {
+            animation: swarmSnapIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards !important;
+        }
+        @keyframes swarmSnapIn {
+            0% { transform: scale(0.94) translateY(6px); opacity: 0.4; }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        /* ========== CLAY RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .swarm-rebuild-toast { top: 50px; padding: 4px 10px; font-size: 0.55rem; }
         }
 
         /* ========== CUSTOM CURSOR ========== */
